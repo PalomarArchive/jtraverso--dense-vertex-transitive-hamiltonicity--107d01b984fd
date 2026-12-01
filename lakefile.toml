@@ -1,0 +1,22 @@
+name = "dense_vt_hamiltonicity"
+version = "1.0.0"
+defaultTargets = ["DenseLovaszEngine", "DenseLovaszChallenge"]
+
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4"
+rev = "c55e6e786f49471c72fbddbec5415808896aec1e"
+
+[[require]]
+name = "robust_expansion_palomar"
+git = "https://github.com/jtraverso/overfull-criteria"
+rev = "ce7f10c99acd753956f214fa93f1b9f48ecba654"
+
+[[lean_lib]]
+name = "DenseLovasz"
+
+[[lean_lib]]
+name = "DenseLovaszEngine"
+
+[[lean_lib]]
+name = "DenseLovaszChallenge"

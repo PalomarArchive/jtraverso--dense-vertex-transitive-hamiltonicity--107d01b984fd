@@ -1,0 +1,131 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Hamilton cycles in dense vertex-transitive graphs (Christofides–Hladký–Máthé 2014)"
+  description: >-
+    A Lean 4 / Mathlib formalization of the existence statement of Theorem 2 of Christofides,
+    Hladký and Máthé, Hamilton cycles in dense vertex-transitive graphs (J. Combin. Theory Ser. B
+    109 (2014) 34–72): for every real α > 0 there is N ≥ 3 such that every connected
+    vertex-transitive finite simple graph on n ≥ N vertices with minimum degree at least αn is
+    Hamiltonian (DenseLovaszEngine.chm_dense_mathlib); as a corollary such graphs have a Hamilton
+    path (DenseLovaszEngine.lovasz_dense_mathlib), the dense case of Lovász's question on
+    Hamilton paths in vertex-transitive graphs. Vertex-transitivity is stated with explicit
+    automorphisms (DenseLovasz.GlobalIslands.IsAut, DenseLovasz.GlobalIslands.Transitive);
+    Hamiltonicity is Mathlib's SimpleGraph.IsHamiltonian and Walk.IsHamiltonian. The proof
+    follows CHM's island and shrinking-intersection ideas (Theorem 8, Lemmas 9–12) with a fixed
+    global cut budget: an automorphism-invariant partition into blocks that are linearly
+    iron-connected; each block is either a robust expander or, via an invariant maximum cut,
+    a balanced near-bipartite graph; spanning path systems inside the blocks come from the
+    undirected and directed spanning-linkage theorems of PALOMAR-2026-11-22-000032 (imported
+    as a pinned dependency, the bipartite case through a perfect-matching contraction), and are
+    spliced along an Euler circuit of the block quotient using disjoint external edges. The
+    polynomial-time algorithm of CHM is not formalized. Two statements; two definitions.
+  authors:
+    - "Juan Pablo Traverso Gianini"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "Juan Pablo Traverso Gianini"
+
+classification:
+  arxiv: ["math.CO"]
+  msc2020: ["05C45", "05C25"]
+
+repository:
+  role: "substantive-development"
+
+sources:
+  - title: "Hamilton cycles in dense vertex-transitive graphs"
+    authors:
+      - "Demetres Christofides"
+      - "Jan Hladký"
+      - "András Máthé"
+    id: "doi:10.1016/j.jctb.2014.05.001"
+    type: "paper"
+    location: "Journal of Combinatorial Theory, Series B 109 (2014), 34–72; arXiv:1008.2193"
+    relationship: "formalizes"
+    note: >-
+      Theorem 2 (existence of a Hamilton cycle; the algorithmic part is not formalized) and the
+      Hamilton-path consequence. The proof is an adaptation: it keeps the island refinement and
+      the shrinking-intersection upgrade to iron connectivity (Theorem 8 and Lemmas 9–12 of the
+      arXiv version) but uses a single global cut budget instead of a density hierarchy, and it
+      replaces the regularity-based absorption by robust-expander spanning linkages, an
+      invariant maximum cut in the near-bipartite case and an Euler-circuit splice. The
+      formalization is by a different author; the article's authors were not involved.
+    license: "unknown"
+    author_endorsement: "not-contacted"
+
+related_formalizations:
+  - id: "PALOMAR-2026-11-22-000032 (jtraverso/overfull-criteria @ ce7f10c)"
+    relationship: "builds-on"
+    note: >-
+      Pinned dependency, imported and not copied: the undirected spanning-linkage theorem
+      OverfullWork cms_lemma_3_15 (robust graphs of linear minimum degree have spanning
+      vertex-disjoint paths between prescribed pairs) and the directed helper
+      exists_directed_spanning_linkage_threshold.
+  - id: "PALOMAR-2026-09-30-000015 (mbucic4/Nearly-spanning-Lovasz)"
+    relationship: "related"
+    note: "Near-linear cycles in connected vertex-transitive graphs (another partial result on Lovász's question)."
+  - id: "PALOMAR-2026-09-26-000003 (ShengtongZhang-alt/lovasz-opus)"
+    relationship: "related"
+    note: "Hamilton cycles in Cayley graphs of polylogarithmic degree."
+
+status:
+  scope: >-
+    CHM Theorem 2 (existence) and its Hamilton-path corollary, for finite simple graphs, every
+    fixed α > 0 and all sufficiently large orders. Not formalized: the polynomial-time
+    algorithm, explicit thresholds, and the general Lovász conjecture.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: []
+
+automation:
+  methods:
+    - method: "agent"
+      models: ["not recorded"]
+      framework: "AI coding agents with GitHub Actions builds; final packaging in Claude Code (Anthropic)"
+      tool_setup: >-
+        The mathematical route and the Lean development were written with AI agents under the
+        author's direction, compiled in GitHub Actions with a named axiom audit (checks/), and
+        packaged with Claude Code (Claude Opus 5.5), which rebuilt the package locally, checked
+        #print axioms and compared the elaborated Challenge and Solution statements (pp.all)
+        (Lean v4.35.0-rc3, Mathlib c55e6e786f49471c72fbddbec5415808896aec1e).
+      cost:
+        wall_time: "about one day"
+        spend_usd: "subscription-based"
+        hardware: "local machine and GitHub Actions"
+      prompting_notes: "Natural-language instructions, directed by the author."
+  spend_usd: "subscription-based"
+  notes: >-
+    The result was chosen under the human author's direction; the Lean development is AI-written
+    and mechanically verified: no sorry, axioms limited to propext, Classical.choice and
+    Quot.sound, identical elaborated statements in the Challenge and the Solution.
+
+fidelity:
+  divergences: >-
+    The degree condition is stated for every vertex as α·|V| ≤ deg(v) with α real; the
+    threshold N is not explicit. Vertex-transitivity is defined directly by permutations of the
+    vertex type that preserve adjacency, rather than through Mathlib's graph automorphism
+    group. For α > 1 the hypotheses are unsatisfiable; the statement remains true. The
+    Hamilton-path corollary is stated as the existence of a Hamiltonian walk between two
+    vertices.
+
+review:
+  status: "agent-reviewed"
+  reviewers:
+    - "Claude Opus 5.5 (AI agent in Claude Code, acting for the author)"
+  notes: >-
+    Agent review distinct from the mechanical verification: the statements were compared with
+    Theorem 2 of the journal and arXiv versions, and checked to be non-vacuous (complete graphs
+    satisfy every hypothesis). No independent human review has been performed. The result is
+    published; no mathematical novelty is claimed, and the proof route is an adaptation as
+    described in the source note.
+
+alignment:
+  namespace: "DenseLovaszEngine"
+  statements:
+    - {source: "CHM 2014 Thm 2: large connected vertex-transitive graphs with δ ≥ αn are Hamiltonian", lean: "DenseLovaszEngine.chm_dense_mathlib", module: "DenseLovaszChallenge", status: "proved"}
+    - {source: "Corollary: such graphs have a Hamilton path (dense case of Lovász's question)", lean: "DenseLovaszEngine.lovasz_dense_mathlib", module: "DenseLovaszChallenge", status: "proved"}
+
+acknowledgements: >-
+  Mathlib and the Lean community.

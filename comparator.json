@@ -1,0 +1,15 @@
+{
+  "challenge_module": "DenseLovaszChallenge",
+  "solution_module": "DenseLovaszEngine",
+  "theorem_names": [
+    "DenseLovaszEngine.chm_dense_mathlib",
+    "DenseLovaszEngine.lovasz_dense_mathlib"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ],
+  "enable_nanoda": true
+}
